@@ -931,6 +931,412 @@ input:focus,select:focus,textarea:focus {
 .botonNoProcede { background:#c62828 !important; }
 .botonCopiar { background:#1976d2 !important; }
 
+
+/* ==========================================================
+   EDICION NAVIDENA PREMIUM — EL EMPADRONAMIENTO ES EL CENTRO
+   Capa exclusivamente visual: no modifica formulario ni JS.
+   ========================================================== */
+:root {
+  --nav-forest:#173d30;
+  --nav-forest-deep:#102b22;
+  --nav-forest-soft:#eaf1eb;
+  --nav-burgundy:#9b2938;
+  --nav-gold:#c7a466;
+  --nav-ivory:#fffdf7;
+  --nav-ink:#26372f;
+}
+html { min-height:100%; scroll-behavior:smooth; }
+body {
+  min-height:100vh;
+  padding:clamp(10px,1.8vw,22px);
+  color:var(--nav-ink);
+  font-family:'DM Sans',Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 8% 6%,rgba(255,255,255,.95),transparent 28%),
+    radial-gradient(ellipse at 94% 25%,rgba(212,229,215,.55),transparent 32%),
+    linear-gradient(135deg,#f6f3ec 0%,#edf1eb 52%,#f7f2e9 100%);
+  border-top:4px solid var(--nav-burgundy);
+}
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:12;
+  pointer-events:none;
+  opacity:.24;
+  background-image:
+    radial-gradient(1.5px 1.5px at 22px 30px,rgba(255,255,255,.95) 98%,transparent),
+    radial-gradient(1px 1px at 91px 77px,rgba(255,255,255,.95) 98%,transparent),
+    radial-gradient(1.8px 1.8px at 168px 21px,rgba(255,255,255,.95) 98%,transparent),
+    radial-gradient(1px 1px at 219px 119px,rgba(255,255,255,.95) 98%,transparent);
+  background-size:260px 170px;
+}
+/* Cabecera compacta: marca de temporada sin desplazar la herramienta */
+.cabeceraNavidena {
+  max-width:1600px;
+  margin:0 auto 17px;
+  padding:8px clamp(12px,2vw,24px) 10px;
+  border:1px solid rgba(199,164,102,.72);
+  border-radius:13px;
+  background:
+    linear-gradient(100deg,rgba(10,39,29,.97) 0%,rgba(23,61,48,.93) 57%,rgba(18,48,37,.82) 100%),
+    url("https://raw.githubusercontent.com/earevalo1909/advientobb/main/assets/cabin-christmas.webp") center/cover;
+  box-shadow:0 8px 22px rgba(18,54,40,.15);
+}
+.guirnalda {
+  padding:0;
+  color:#f1dfb6;
+  font-size:12px;
+  line-height:1.2;
+  letter-spacing:7px;
+  opacity:.9;
+}
+.tituloNavideno {
+  max-width:1320px;
+  grid-template-columns:minmax(0,1fr) minmax(170px,23%);
+  gap:22px;
+  margin:4px auto 0;
+}
+.mensajeNavideno {
+  padding:4px 6px;
+  text-align:left;
+}
+.encabezadoKicker {
+  margin:0 0 4px;
+  color:#e2c58c;
+  font:700 9px/1.4 'DM Sans',Arial,sans-serif;
+  letter-spacing:.17em;
+}
+.tituloNavideno h1 {
+  margin:0;
+  color:#fffdf6;
+  text-align:left;
+  font:700 clamp(27px,3.3vw,37px)/1.02 'Cormorant Garamond',Georgia,serif;
+  letter-spacing:.025em;
+  text-shadow:0 2px 9px rgba(0,0,0,.22);
+}
+.saludoNavideno {
+  margin:2px 0 0;
+  color:#efd39a;
+  font:400 clamp(22px,2.6vw,30px)/1.05 'Great Vibes',cursive;
+}
+.deseoNavideno {
+  margin:3px 0 0;
+  color:rgba(255,253,246,.78);
+  font:400 11px/1.45 'DM Sans',Arial,sans-serif;
+  letter-spacing:.015em;
+}
+.escenaNavidena {
+  height:96px;
+  border:1px solid rgba(237,214,164,.65);
+  border-radius:9px;
+  box-shadow:0 5px 14px rgba(0,0,0,.2);
+}
+.escenaNavidena::after {
+  inset:4px;
+  border:1px solid rgba(255,245,220,.3);
+  border-radius:5px;
+}
+.escenaNavidena img { object-position:center 54%; }
+.lucesNavidenas { gap:22px; padding-top:7px; }
+.lucesNavidenas i { width:6px;height:6px; }
+/* Zona operativa: más clara, más ancha y visualmente prioritaria */
+.principal {
+  position:relative;
+  z-index:1;
+  max-width:1600px;
+  margin:0 auto;
+  grid-template-columns:minmax(275px,320px) minmax(0,1fr);
+  gap:clamp(14px,1.7vw,21px);
+  align-items:start;
+}
+.columnaIzquierda {
+  position:sticky;
+  top:12px;
+  padding:17px;
+  border:1px solid #d9d9c9;
+  border-top:4px solid var(--nav-forest);
+  border-radius:12px;
+  background:linear-gradient(160deg,#fffefa 0%,#f8f7f0 100%);
+  box-shadow:0 5px 18px rgba(31,57,43,.09);
+}
+.columnaIzquierda h2 {
+  margin:0 0 13px;
+  padding:0 0 10px;
+  border-bottom:1px solid rgba(199,164,102,.45);
+  color:var(--nav-forest);
+  text-align:left;
+  font:700 25px/1.05 'Cormorant Garamond',Georgia,serif;
+}
+label {
+  color:#30483b;
+  font-family:'DM Sans',Arial,sans-serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.01em;
+}
+input,select,textarea {
+  border:1px solid #cbd4ca;
+  border-radius:7px;
+  background:#fff;
+  color:#26372f;
+  font-family:'DM Sans',Arial,sans-serif;
+  font-size:13px;
+  transition:border-color .16s,box-shadow .16s;
+}
+input:focus,select:focus,textarea:focus {
+  outline:none;
+  border-color:#5f8a70;
+  box-shadow:0 0 0 3px rgba(69,119,85,.13);
+}
+.botonGuardar {
+  min-height:43px;
+  margin-top:14px;
+  border-radius:7px;
+  background:#246747 !important;
+  box-shadow:0 3px 0 #17452f;
+  font-size:14px;
+  letter-spacing:.045em;
+}
+.botonGuardar:hover { background:#194d35 !important; }
+.estadoGuardado {
+  border:1px solid #bdd3bf;
+  background:#edf6ed;
+}
+/* Título de registros: orienta sin convertirlo en un banner */
+.columnaDerecha { min-width:0; }
+.tituloSeccionRegistros {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin:0 0 10px;
+  padding:2px 3px 4px;
+}
+.tituloRegistrosIcono {
+  display:grid;
+  place-items:center;
+  flex:0 0 34px;
+  width:34px;height:34px;
+  border:1px solid rgba(199,164,102,.58);
+  border-radius:50%;
+  color:#aa873e;
+  background:#fffaf0;
+  font-size:16px;
+}
+.tituloSeccionRegistros p {
+  margin:0 0 1px;
+  color:#98733a;
+  font:700 8px/1.4 'DM Sans',Arial,sans-serif;
+  letter-spacing:.18em;
+}
+.tituloSeccionRegistros h2 {
+  margin:0;
+  color:var(--nav-forest);
+  font:700 clamp(20px,2.3vw,25px)/1.05 'Cormorant Garamond',Georgia,serif;
+}
+.tituloSeccionRegistros span {
+  display:block;
+  margin-top:3px;
+  color:#718076;
+  font:400 10px/1.35 'DM Sans',Arial,sans-serif;
+}
+/* Filtros sobrios, consistentes y fáciles de distinguir */
+.barraSuperior {
+  align-items:flex-end;
+  gap:11px 14px;
+  margin-bottom:12px;
+  padding:12px 14px;
+  border:1px solid #d8dfd4;
+  border-radius:10px;
+  background:linear-gradient(105deg,#fdfcf7,#edf3ed);
+  box-shadow:0 3px 12px rgba(31,57,43,.055);
+}
+.barraSuperior .grupoFiltro { gap:5px; }
+.barraSuperior label { color:#365545; font-size:11px; }
+.barraSuperior select,.barraSuperior input {
+  height:37px;
+  border:1px solid #c8d3c8;
+  border-radius:6px;
+  font-size:12px;
+}
+.barraSuperior select { width:170px; }
+.barraSuperior input { width:180px; }
+.barraSuperior input:focus,.barraSuperior select:focus {
+  outline:2px solid rgba(49,111,73,.25);
+  outline-offset:1px;
+}
+#contador {
+  min-height:37px;
+  padding:8px 12px;
+  border:1px solid #244d3c;
+  border-radius:6px;
+  background:#244d3c;
+  color:#fffdf5;
+  font-size:12px;
+  font-weight:700;
+}
+/* Tarjetas limpias: detalle navideño fino, datos siempre protagonistas */
+#listaRegistros { gap:10px; }
+.registro {
+  padding:20px 13px 12px;
+  border:1px solid #e0dfd2;
+  border-left:5px solid #b49a61;
+  border-radius:10px;
+  background:#fffefa;
+  box-shadow:0 3px 11px rgba(31,57,43,.065);
+  overflow:hidden;
+}
+.registro::before {
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  background:linear-gradient(90deg,#7d2030 0%,#b43a48 18%,#d8b777 50%,#b43a48 82%,#7d2030 100%);
+  opacity:.9;
+}
+.registro::after {
+  content:"✦";
+  position:absolute;
+  top:5px;left:12px;
+  color:#c3a15f;
+  font-size:10px;
+  pointer-events:none;
+}
+.registro.procede {
+  border-left-color:#2e7d32;
+  background-color:#f3f8f1;
+}
+.registro.no-procede {
+  border-left-color:#c62828;
+  background-color:#fff5f3;
+}
+.registro.pendiente { border-left-color:#b18a43; }
+.numeroRegistro {
+  margin:0 40px 7px 0;
+  color:#7c2935;
+  font:700 15px/1.2 'Cormorant Garamond',Georgia,serif;
+}
+.datos { gap:5px 15px; }
+.dato { color:#33463a; font-size:12px; line-height:1.45; }
+.dato strong { color:#244d3c; }
+.estadoActual {
+  margin-top:8px;
+  color:#354c3d;
+  font-size:12px;
+}
+.botonesEstado { gap:7px; margin-top:9px; }
+.botonProcede,.botonNoProcede,.botonCopiar {
+  min-height:34px;
+  padding:8px 13px;
+  border-radius:6px;
+  font-size:12px;
+  box-shadow:0 2px 4px rgba(0,0,0,.10);
+}
+.botonProcede { background:#2e7d32 !important; }
+.botonNoProcede { background:#c62828 !important; }
+.botonCopiar { background:#1976d2 !important; }
+.botonEliminar {
+  z-index:3;
+  top:8px;right:8px;
+  width:27px;height:27px;
+  box-shadow:0 1px 4px rgba(0,0,0,.16);
+}
+.observacion { margin-top:8px; }
+.observacion label { font-size:11px; }
+.observacion textarea { min-height:46px; background:#fff; }
+.mensajeCopia { color:#315c42; font-size:11px; }
+.sinRegistros {
+  padding:24px 16px;
+  border:1px dashed #c8b17f;
+  border-radius:9px;
+  background:rgba(255,253,247,.92);
+  color:#65796b;
+  font:600 17px 'Cormorant Garamond',Georgia,serif;
+}
+/* La fotografía pasa al pie: acompaña, no compite con el formulario */
+.recuerdoNavideno {
+  position:relative;
+  z-index:1;
+  max-width:1600px;
+  min-height:132px;
+  margin:18px auto 0;
+  overflow:hidden;
+  border:1px solid rgba(199,164,102,.65);
+  border-radius:11px;
+  background:#173d30;
+  box-shadow:0 5px 16px rgba(31,57,43,.10);
+}
+.recuerdoNavideno::before {
+  background:linear-gradient(90deg,rgba(12,39,29,.88),rgba(12,39,29,.45) 58%,rgba(12,39,29,.08)),
+             linear-gradient(0deg,rgba(8,28,21,.35),transparent 65%);
+}
+.recuerdoNavideno::after { top:12px;left:20px;right:auto;letter-spacing:5px; }
+.recuerdoNavideno .bosqueNavideno img {
+  object-position:center 54%;
+  transform:scale(1.02);
+}
+.recuerdoNavideno .textoRecuerdo {
+  left:18px;right:auto;bottom:0;
+  width:min(590px,90%);
+  padding:20px 10px 13px;
+  text-align:left;
+}
+.recuerdoNavideno .adornoRecuerdo { font-size:10px;letter-spacing:3px; }
+.recuerdoNavideno h3 { margin:3px 0 0;font-size:23px; }
+.recuerdoNavideno p { font-size:19px; }
+.recuerdoNavideno .pieRecuerdo { font-size:9px; }
+/* Responsive: el formulario y la búsqueda conservan su orden natural */
+@media (max-width:800px) {
+  body { padding:9px; }
+  .principal { grid-template-columns:1fr; gap:14px; }
+  .columnaIzquierda { position:static; }
+  .tituloSeccionRegistros { margin-top:2px; }
+  .datos { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:600px) {
+  .cabeceraNavidena { padding:8px 11px 9px; margin-bottom:13px; }
+  .guirnalda { font-size:10px;letter-spacing:4px; }
+  .tituloNavideno { grid-template-columns:minmax(0,1fr) 108px; gap:9px; }
+  .mensajeNavideno { padding:3px 0; }
+  .encabezadoKicker { font-size:7px;letter-spacing:.10em; }
+  .tituloNavideno h1 { font-size:25px; }
+  .saludoNavideno { font-size:21px; }
+  .deseoNavideno { font-size:9px; }
+  .escenaNavidena { height:83px;width:108px; }
+  .lucesNavidenas { gap:13px;padding-top:6px; }
+  .lucesNavidenas i { width:5px;height:5px; }
+  .columnaIzquierda { padding:14px; }
+  .columnaIzquierda h2 { font-size:23px; }
+  .barraSuperior { padding:10px;gap:9px; }
+  .barraSuperior .grupoFiltro { width:100%; }
+  .barraSuperior select,.barraSuperior input { width:100%; }
+  .barraSuperior #contador { width:100%;justify-content:center; }
+  .tituloSeccionRegistros h2 { font-size:22px; }
+  .tituloSeccionRegistros span { font-size:9px; }
+  .registro { padding:20px 10px 10px; }
+  .datos { grid-template-columns:1fr; }
+  .botonesEstado { gap:6px; }
+  .botonProcede,.botonNoProcede,.botonCopiar { padding:8px 10px;font-size:11px; }
+  .recuerdoNavideno { min-height:125px;margin-top:14px; }
+  .recuerdoNavideno .textoRecuerdo { left:12px;width:95%;padding:17px 7px 11px; }
+  .recuerdoNavideno h3 { font-size:20px; }
+  .recuerdoNavideno p { font-size:17px; }
+}
+@media (max-width:380px) {
+  .tituloNavideno { grid-template-columns:1fr; }
+  .escenaNavidena { width:100%;height:68px; }
+  .lucesNavidenas { display:none; }
+}
+/* Acciones con contraste original para identificar cada operación */
+.botonGuardar { background:#246747 !important; }
+.botonGuardar:hover { background:#194d35 !important; }
+.botonProcede { background:#2e7d32 !important; }
+.botonProcede:hover { background:#1b5e20 !important; }
+.botonNoProcede { background:#c62828 !important; }
+.botonNoProcede:hover { background:#8e0000 !important; }
+.botonCopiar { background:#1976d2 !important; }
+.botonCopiar:hover { background:#125ca5 !important; }
+
 </style>
 </head>
 
@@ -940,10 +1346,10 @@ input:focus,select:focus,textarea:focus {
     <div class="guirnalda" aria-hidden="true">✦ ❄ ✦ <span>●</span> ✧ <span>●</span> ✦ ❄ ✦</div>
     <div class="tituloNavideno">
         <div class="mensajeNavideno">
-            <p class="encabezadoKicker">✧ UN TIEMPO PARA COMPARTIR ✧</p>
-            <h1>Plantilla Empadronamiento</h1>
-            <p class="saludoNavideno">¡Felices Navidades y Próspero Año Nuevo!</p>
-            <p class="deseoNavideno">Que la alegría, la unión y la esperanza acompañen sus hogares.</p>
+            <p class="encabezadoKicker">SISTEMA DE REGISTRO · EDICIÓN NAVIDEÑA</p>
+            <h1>Empadronamiento</h1>
+            <p class="saludoNavideno">Una temporada para compartir</p>
+            <p class="deseoNavideno">Registro claro, rápido y organizado durante estas fiestas.</p>
         </div>
         <div class="escenaNavidena">
             <img src="https://raw.githubusercontent.com/earevalo1909/advientobb/main/assets/cabin-christmas.webp" alt="Paisaje navideño con cabaña iluminada y árbol de Navidad">
@@ -960,7 +1366,7 @@ input:focus,select:focus,textarea:focus {
 
     <div class="columnaIzquierda">
 
-        <h2>Ingresar datos</h2>
+        <h2>Nuevo empadronamiento</h2>
 
         <label>Localidad:</label>
 
@@ -1027,18 +1433,6 @@ input:focus,select:focus,textarea:focus {
                Guardado Exitoso
         </div>
 
-        <section class="recuerdoNavideno" aria-label="Decoración navideña">
-            <div class="bosqueNavideno" aria-hidden="true">
-                <img src="https://img.pikbest.com/backgrounds/20241204/festive-christmas-tree-adorned-with-glowing-lights-encircled-by-wrapped-gifts_11170335.jpg%21w700wp"
-                     alt="">
-            </div>
-            <div class="textoRecuerdo">
-                <div class="adornoRecuerdo" aria-hidden="true">✦ ❄ ✦ ❄ ✦</div>
-                <h3>La magia de la Navidad</h3>
-                <p>Que nunca falten la alegría y la esperanza</p>
-                <div class="pieRecuerdo">¡Felices fiestas y un próspero Año Nuevo!</div>
-            </div>
-        </section>
 
     </div>
 
@@ -1048,6 +1442,11 @@ input:focus,select:focus,textarea:focus {
          ========================= -->
 
     <div class="columnaDerecha">
+
+        <div class="tituloSeccionRegistros">
+            <div class="tituloRegistrosIcono" aria-hidden="true">✦</div>
+            <div><p>CONTROL Y SEGUIMIENTO</p><h2>Registros de empadronamiento</h2><span>Consulta, filtra y actualiza la información registrada.</span></div>
+        </div>
 
         <div class="barraSuperior">
 
@@ -1085,6 +1484,19 @@ input:focus,select:focus,textarea:focus {
     </div>
 
 </div>
+
+        <section class="recuerdoNavideno" aria-label="Decoración navideña">
+            <div class="bosqueNavideno" aria-hidden="true">
+                <img src="https://img.pikbest.com/backgrounds/20241204/festive-christmas-tree-adorned-with-glowing-lights-encircled-by-wrapped-gifts_11170335.jpg%21w700wp"
+                     alt="">
+            </div>
+            <div class="textoRecuerdo">
+                <div class="adornoRecuerdo" aria-hidden="true">✦ ❄ ✦ ❄ ✦</div>
+                <h3>La magia de la Navidad</h3>
+                <p>Que nunca falten la alegría y la esperanza</p>
+                <div class="pieRecuerdo">¡Felices fiestas y un próspero Año Nuevo!</div>
+            </div>
+        </section>
 
 
 <script>
