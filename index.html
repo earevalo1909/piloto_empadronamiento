@@ -6,6 +6,10 @@
 
 <title>Plantilla Empadronamiento</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
 <style>
 
 * {
@@ -334,19 +338,35 @@ textarea {
 }
 
 
-/* ENCABEZADO FESTIVO: PRESENTACION SOLAMENTE */
+/* IDENTIDAD NAVIDENA INSPIRADA EN ADViento BB */
+:root {
+    --nav-pine: #18352c;
+    --nav-pine-light: #315849;
+    --nav-wine: #692e3a;
+    --nav-gold: #d7b36a;
+    --nav-gold-light: #f0dba8;
+    --nav-cream: #f6f0e5;
+}
+body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: #f3eee5;
+    color: #26352e;
+}
+h1, h2, .numeroRegistro {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+}
 .cabeceraNavidena {
     position: relative;
     overflow: hidden;
-    margin: 0 auto 18px;
-    padding: 9px 18px 16px;
+    margin: 0 auto 20px;
+    padding: 10px 22px 17px;
     max-width: 1500px;
-    border: 1px solid #d9c58e;
-    border-radius: 16px;
+    border: 1px solid rgba(215,179,106,.72);
+    border-radius: 7px;
     background:
-        radial-gradient(circle at 15% 15%, rgba(255,255,255,.12) 0 2px, transparent 3px),
-        linear-gradient(115deg, #103d2b 0%, #1d6542 48%, #123c2d 100%);
-    box-shadow: 0 5px 18px rgba(20, 65, 43, .2);
+        linear-gradient(90deg, rgba(12,31,23,.97) 0%, rgba(24,53,44,.94) 54%, rgba(24,53,44,.65) 100%),
+        #18352c;
+    box-shadow: 0 12px 32px rgba(10,25,19,.2);
 }
 .guirnalda {
     text-align: center;
@@ -356,77 +376,102 @@ textarea {
     line-height: 1.4;
     text-shadow: 0 1px 5px rgba(255,255,255,.25);
 }
-.guirnalda span { color: #e7bd5e; }
+.guirnalda span { color: var(--nav-gold); }
 .tituloNavideno {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(210px,32%);
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    max-width: 1050px;
-    margin: 4px auto 0;
-    text-align: center;
-    color: white;
+    gap: 22px;
+    max-width: 1150px;
+    margin: 5px auto 0;
+    color: var(--nav-cream);
 }
-.mensajeNavideno { flex: 1; min-width: 0; }
+.mensajeNavideno { min-width: 0; text-align: center; padding: 8px 0; }
+.encabezadoKicker {
+    margin: 0 0 3px;
+    color: var(--nav-gold);
+    font: 700 10px/1.5 'DM Sans', Arial, sans-serif;
+    letter-spacing: .23em;
+}
 .tituloNavideno h1 {
-    margin: 3px 0 7px;
-    color: #fff9e9;
-    font-size: clamp(20px, 3vw, 29px);
-    letter-spacing: .2px;
-    text-shadow: 0 2px 3px rgba(0,0,0,.25);
+    margin: 0 0 4px;
+    color: #fff9eb;
+    font: 600 clamp(25px,3vw,38px)/1.05 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: .015em;
+    text-shadow: 0 3px 12px rgba(0,0,0,.35);
 }
-.tituloNavideno h1::before,
-.tituloNavideno h1::after { content: none; }
+.tituloNavideno h1::before, .tituloNavideno h1::after { content: none; }
 .saludoNavideno {
-    margin: 4px 0;
-    color: #ffe39a;
-    font-size: clamp(17px, 2.4vw, 25px);
-    line-height: 1.25;
-    font-weight: bold;
-    text-shadow: 0 2px 3px rgba(0,0,0,.25);
+    margin: 0 0 3px;
+    color: var(--nav-gold-light);
+    font: 400 clamp(25px,3.4vw,40px)/1.15 'Great Vibes', cursive;
+    text-shadow: 0 2px 8px rgba(0,0,0,.4);
 }
 .deseoNavideno {
-    margin: 5px 0 8px;
-    color: #f4f2e8;
-    font-size: clamp(11px, 1.5vw, 14px);
-    letter-spacing: .3px;
+    margin: 7px 0 4px;
+    color: rgba(246,240,229,.82);
+    font: 400 14px/1.45 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: .025em;
 }
-.adornoNavideno {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    min-width: 100px;
-    filter: drop-shadow(0 3px 3px rgba(0,0,0,.25));
+.escenaNavidena {
+    height: 155px;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(240,219,168,.65);
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.32);
+    position: relative;
 }
-.arbolGrande { font-size: clamp(42px, 6vw, 66px); }
-.regalo { font-size: clamp(23px, 3vw, 34px); align-self: flex-end; }
-.estrellaNavidena { font-size: 24px; align-self: flex-start; }
+.escenaNavidena::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 4px solid rgba(240,219,168,.12);
+    pointer-events: none;
+}
+.escenaNavidena img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+}
 .lucesNavidenas {
     display: flex;
     justify-content: center;
     gap: clamp(10px, 2.8vw, 30px);
-    padding: 7px 0 0;
+    padding: 9px 0 0;
 }
 .lucesNavidenas i {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
+    width: 8px; height: 8px; border-radius: 50%;
     background: #f3d36e;
     box-shadow: 0 0 9px 2px rgba(243,211,110,.55);
 }
 .lucesNavidenas i:nth-child(3n+2) { background: #e98989; box-shadow: 0 0 9px 2px rgba(233,137,137,.45); }
 .lucesNavidenas i:nth-child(3n) { background: #b8dfbd; box-shadow: 0 0 9px 2px rgba(184,223,189,.45); }
-@media (max-width: 560px) {
-    .cabeceraNavidena { padding: 8px 8px 12px; }
+.columnaIzquierda, .barraSuperior, .registro, .sinRegistros {
+    border-color: rgba(215,179,106,.28);
+}
+.columnaIzquierda h2 { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--nav-pine); font-size: 25px; }
+.botonGuardar { background: var(--nav-pine); }
+.botonGuardar:hover { background: #10251f; }
+.barraSuperior { background: #eee4d2; border-color: rgba(215,179,106,.55); }
+.barraSuperior label, #contador { color: var(--nav-pine); }
+#contador { background: #e2d4b9; }
+.registro { border-left-color: var(--nav-gold); }
+.botonProcede { background: #315849; }
+.botonNoProcede { background: var(--nav-wine); }
+.botonCopiar { background: #315f87; }
+@media (max-width: 650px) {
+    .cabeceraNavidena { padding: 8px 10px 12px; }
     .guirnalda { letter-spacing: 4px; font-size: 13px; }
-    .tituloNavideno { gap: 4px; }
-    .adornoNavideno { min-width: 42px; flex-direction: column; gap: 0; }
-    .arbolGrande { font-size: 34px; }
-    .regalo { font-size: 20px; }
-    .estrellaNavidena { font-size: 16px; }
-    .adornoDerecho .regalo { display: none; }
-    .deseoNavideno { display: none; }
+    .tituloNavideno { grid-template-columns: 1fr; gap: 10px; }
+    .mensajeNavideno { padding: 5px 0 0; }
+    .tituloNavideno h1 { font-size: 27px; }
+    .saludoNavideno { font-size: 31px; }
+    .deseoNavideno { font-size: 13px; }
+    .escenaNavidena { height: 125px; width: min(100%, 390px); margin: 0 auto; }
+    .encabezadoKicker { font-size: 9px; }
 }
 
 /* DECORACION NAVIDENA LIGERA */
@@ -506,13 +551,15 @@ h1::after {
 <header class="cabeceraNavidena">
     <div class="guirnalda" aria-hidden="true">✦ ❄ ✦ <span>●</span> ✧ <span>●</span> ✦ ❄ ✦</div>
     <div class="tituloNavideno">
-        <div class="adornoNavideno" aria-hidden="true"><span class="arbolGrande">🎄</span><span class="regalo">🎁</span></div>
         <div class="mensajeNavideno">
+            <p class="encabezadoKicker">✧ UN TIEMPO PARA COMPARTIR ✧</p>
             <h1>Plantilla Empadronamiento</h1>
             <p class="saludoNavideno">¡Felices Navidades y Próspero Año Nuevo!</p>
             <p class="deseoNavideno">Que la alegría, la unión y la esperanza acompañen sus hogares.</p>
         </div>
-        <div class="adornoNavideno adornoDerecho" aria-hidden="true"><span class="estrellaNavidena">⭐</span><span class="arbolGrande">🎄</span><span class="regalo">🎁</span></div>
+        <div class="escenaNavidena">
+            <img src="https://raw.githubusercontent.com/earevalo1909/advientobb/main/assets/cabin-christmas.webp" alt="Paisaje navideño con cabaña iluminada y árbol de Navidad">
+        </div>
     </div>
     <div class="lucesNavidenas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </header>
