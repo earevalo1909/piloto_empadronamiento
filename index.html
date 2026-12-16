@@ -627,9 +627,11 @@ h1::after {
     font: 500 10px/1.4 'DM Sans', Arial, sans-serif;
     text-shadow: 0 1px 5px rgba(0,0,0,.7);
 }
-/* CINTA Y LAZO INTEGRADOS EN EL BORDE SUPERIOR DE CADA TARJETA */
+/* CINTA DE REGALO ENVOLVENTE: LAZO SATINADO INTEGRADO Y X DESPEJADA */
 .registro {
-    padding-top: 23px;
+    padding-top: 29px;
+    border-top: 1px solid rgba(157,24,39,.18);
+    overflow: hidden;
 }
 .registro::before {
     content: "";
@@ -637,34 +639,37 @@ h1::after {
     top: 0;
     left: 0;
     right: 0;
-    height: 7px;
-    background: linear-gradient(180deg, #f7b2aa 0%, #d63b43 35%, #9d1827 75%, #6f1420 100%);
-    box-shadow: 0 2px 3px rgba(80,0,0,.16);
+    height: 9px;
+    background:
+        linear-gradient(180deg, rgba(255,255,255,.48), transparent 42%),
+        linear-gradient(90deg, #8f1725 0%, #c72e3c 18%, #ed6870 48%, #c52c3a 78%, #811421 100%);
+    box-shadow: 0 2px 4px rgba(91,13,25,.22);
     border-radius: 9px 9px 0 0;
 }
 .registro::after {
     content: "";
     position: absolute;
-    top: -9px;
-    left: 50%;
+    top: 3px;
+    left: 27%;
     z-index: 2;
-    width: 58px;
-    height: 34px;
+    width: 62px;
+    height: 31px;
     transform: translateX(-50%);
     pointer-events: none;
     background:
-        radial-gradient(ellipse 7px 9px at 50% 51%, #ffe0b0 0 35%, #a51b2b 68%, #74121e 78%, transparent 82%),
-        radial-gradient(ellipse 19px 10px at 20% 48%, #ffb2a9 0 23%, #e54b52 48%, #9d1827 75%, transparent 79%),
-        radial-gradient(ellipse 19px 10px at 80% 48%, #ffb2a9 0 23%, #e54b52 48%, #9d1827 75%, transparent 79%),
-        linear-gradient(115deg, transparent 0 27%, #a91e2d 28% 43%, transparent 44% 56%, #a91e2d 57% 72%, transparent 73%);
+        radial-gradient(ellipse 5px 7px at 50% 47%, #ffe8c5 0 38%, #9c1a2a 72%, transparent 78%),
+        radial-gradient(ellipse 17px 10px at 22% 34%, #ffb8b2 0 18%, #ed6870 43%, #a51c2b 76%, transparent 80%),
+        radial-gradient(ellipse 17px 10px at 78% 34%, #ffb8b2 0 18%, #ed6870 43%, #a51c2b 76%, transparent 80%),
+        linear-gradient(145deg, transparent 0 34%, #9e1a29 35% 45%, #e24c58 46% 51%, transparent 52%),
+        linear-gradient(35deg, transparent 0 48%, #8f1725 49% 59%, #e24c58 60% 65%, transparent 66%);
     filter: drop-shadow(0 2px 2px rgba(80,0,0,.25));
 }
 
 @media (max-width: 800px) {
     .recuerdoNavideno { min-height: 225px; margin-top: 18px; }
     .recuerdoNavideno .textoRecuerdo { padding-bottom: 12px; }
-    .registro { padding-top: 22px; }
-    .registro::after { width: 54px; height: 32px; top: -8px; }
+    .registro { padding-top: 28px; }
+    .registro::after { width: 56px; height: 29px; top: 3px; left: 26%; }
 }
 
 
