@@ -687,6 +687,250 @@ h1::after {
 .botonCopiar { background: #1976d2 !important; }
 .botonCopiar:hover { background: #125ca5 !important; }
 
+
+/* ===== RENOVACION NAVIDENA GLOBAL: SOLO PRESENTACION ===== */
+:root {
+  --pine-deep:#102d24;
+  --pine:#1d4938;
+  --pine-soft:#e9f0e9;
+  --berry:#a92335;
+  --berry-dark:#781b2b;
+  --gold:#c9a45e;
+  --cream:#fffaf0;
+}
+html { min-height:100%; }
+body {
+  position:relative;
+  min-height:100vh;
+  padding:clamp(10px,2vw,22px);
+  font-family:'DM Sans',Arial,sans-serif;
+  color:#26372f;
+  background:
+    radial-gradient(ellipse at 8% 7%,rgba(255,255,255,.95),transparent 30%),
+    radial-gradient(ellipse at 92% 22%,rgba(221,235,226,.72),transparent 34%),
+    linear-gradient(145deg,#f5f1e8,#e8eee8 55%,#f7f1e8);
+  border-top:5px solid var(--berry);
+}
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:20;
+  pointer-events:none;
+  opacity:.48;
+  background-image:
+    radial-gradient(2px 2px at 18px 32px,rgba(255,255,255,.95) 98%,transparent),
+    radial-gradient(1.5px 1.5px at 76px 91px,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(2px 2px at 143px 48px,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(1px 1px at 210px 130px,rgba(255,255,255,.95) 98%,transparent);
+  background-size:260px 180px;
+}
+.cabeceraNavidena {
+  border:1px solid rgba(220,190,128,.8);
+  border-radius:16px;
+  padding:13px clamp(12px,2.5vw,28px) 17px;
+  background:
+    linear-gradient(100deg,rgba(9,35,26,.96),rgba(25,72,52,.88) 58%,rgba(12,44,33,.65)),
+    url("https://raw.githubusercontent.com/earevalo1909/advientobb/main/assets/cabin-christmas.webp") center 48%/cover;
+  box-shadow:0 14px 34px rgba(16,45,36,.22);
+}
+.guirnalda { color:#f8e8bd; letter-spacing:clamp(3px,1vw,10px); }
+.tituloNavideno { max-width:1240px; }
+.mensajeNavideno { padding:12px 8px; }
+.tituloNavideno h1 {
+  color:#fff9ed;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(29px,4vw,45px);
+  letter-spacing:.02em;
+}
+.saludoNavideno {
+  color:#f5d99b;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(30px,4vw,46px);
+}
+.deseoNavideno { color:#fff8e9; font-size:15px; }
+.escenaNavidena {
+  height:clamp(135px,17vw,190px);
+  border:2px solid rgba(238,211,157,.8);
+  border-radius:48% 48% 12px 12px / 18% 18% 10px 10px;
+  box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+.escenaNavidena::after {
+  border:5px solid rgba(255,239,204,.22);
+  border-radius:inherit;
+}
+.lucesNavidenas { padding-top:12px; }
+.lucesNavidenas i { width:7px;height:7px; }
+.principal {
+  position:relative;
+  z-index:1;
+  grid-template-columns:minmax(280px,330px) minmax(0,1fr);
+  gap:clamp(14px,2vw,22px);
+}
+.columnaIzquierda {
+  background:linear-gradient(155deg,#fffdf8,#f5f1e7);
+  border:1px solid rgba(201,164,94,.5);
+  border-top:4px solid var(--pine);
+  border-radius:15px;
+  box-shadow:0 9px 25px rgba(30,57,43,.11);
+  padding:18px;
+}
+.columnaIzquierda h2 {
+  color:var(--pine);
+  font:600 29px/1.1 'Cormorant Garamond',Georgia,serif;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(201,164,94,.42);
+}
+label { color:#344b3e; font-weight:600; }
+input,select,textarea {
+  border:1px solid #c9d4c9;
+  border-radius:8px;
+  background:#fffefa;
+  color:#26372f;
+  font-family:'DM Sans',Arial,sans-serif;
+  transition:border-color .18s,box-shadow .18s;
+}
+input:focus,select:focus,textarea:focus {
+  outline:none;
+  border-color:#638c70;
+  box-shadow:0 0 0 3px rgba(99,140,112,.15);
+}
+.botonGuardar {
+  background:#246747 !important;
+  border-radius:9px;
+  box-shadow:0 4px 0 #17452f,0 7px 13px rgba(23,69,47,.18);
+  letter-spacing:.035em;
+}
+.botonGuardar:hover { background:#194d35 !important; transform:translateY(-1px); }
+.estadoGuardado { border:1px solid #b8d4bc; }
+.columnaDerecha { min-width:0; }
+.barraSuperior {
+  background:linear-gradient(120deg,#f8f2e6,#e9f0e8);
+  border:1px solid rgba(201,164,94,.6);
+  border-radius:13px;
+  box-shadow:0 6px 18px rgba(30,57,43,.08);
+}
+.barraSuperior label { color:var(--pine); }
+.barraSuperior select,.barraSuperior input {
+  border-color:#c7d3c7;
+  border-radius:8px;
+}
+#contador {
+  color:#fff9ed;
+  background:var(--pine);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:8px;
+}
+#listaRegistros { gap:13px; }
+.registro {
+  position:relative;
+  overflow:hidden;
+  padding:27px 14px 14px;
+  border:1px solid rgba(201,164,94,.38);
+  border-left:5px solid #8d9a8e;
+  border-radius:13px;
+  background-color:#fffdf8;
+  background-image:
+    radial-gradient(1.6px 1.6px at 17% 76%,rgba(255,255,255,.98) 98%,transparent),
+    radial-gradient(1.3px 1.3px at 78% 32%,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(1px 1px at 53% 88%,rgba(255,255,255,.95) 98%,transparent);
+  background-size:110px 90px,130px 110px,160px 130px;
+  box-shadow:0 6px 18px rgba(30,57,43,.09);
+}
+.registro.procede { background-color:#edf5ec; border-left-color:#2e7d32; }
+.registro.no-procede { background-color:#fff0ed; border-left-color:#c62828; }
+.registro.pendiente { border-left-color:#b18b48; }
+.registro::before {
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:7px;
+  background:linear-gradient(90deg,#7c1726,#c52d3d 24%,#ef9a8d 50%,#c52d3d 76%,#7c1726);
+  box-shadow:0 2px 5px rgba(90,15,25,.17);
+}
+.registro::after {
+  content:"✦";
+  position:absolute;
+  top:7px;left:14px;
+  width:20px;height:15px;
+  color:#d9b66f;
+  font-size:13px;
+  line-height:15px;
+  text-align:center;
+  text-shadow:0 1px 2px rgba(255,255,255,.9);
+  pointer-events:none;
+}
+.numeroRegistro {
+  color:#7b2631;
+  font:700 16px 'Cormorant Garamond',Georgia,serif;
+  letter-spacing:.025em;
+}
+.dato { color:#34463b; }
+.dato strong { color:#1e4938; }
+.estadoActual { color:#314a3b; }
+.botonesEstado { gap:9px; }
+.botonProcede,.botonNoProcede,.botonCopiar {
+  border-radius:8px;
+  box-shadow:0 2px 4px rgba(0,0,0,.13);
+  transition:filter .15s,transform .15s;
+}
+.botonProcede { background:#2e7d32 !important; }
+.botonNoProcede { background:#c62828 !important; }
+.botonCopiar { background:#1976d2 !important; }
+.botonProcede:hover,.botonNoProcede:hover,.botonCopiar:hover { filter:brightness(.88); transform:translateY(-1px); }
+.botonEliminar {
+  z-index:3;
+  right:9px;top:9px;
+  box-shadow:0 2px 5px rgba(0,0,0,.2);
+}
+.observacion textarea { border-color:#d5c9ae; }
+.sinRegistros {
+  border:1px dashed #c5ad7d;
+  border-radius:12px;
+  background:rgba(255,253,247,.9);
+  color:#506a59;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:20px;
+}
+/* Escena fotográfica inferior integrada al panel */
+.recuerdoNavideno {
+  margin:22px -3px 0;
+  min-height:245px;
+  border-radius:46% 46% 14px 14px / 13% 13% 14px 14px;
+  border:1px solid rgba(201,164,94,.55);
+  box-shadow:0 10px 22px rgba(16,45,36,.2);
+}
+.recuerdoNavideno .bosqueNavideno img {
+  object-position:center 55%;
+  transform:scale(1.08);
+}
+.recuerdoNavideno .textoRecuerdo { padding-bottom:17px; }
+.recuerdoNavideno h3 { font-size:28px; }
+.recuerdoNavideno p { font-size:24px; }
+@media (max-width:800px) {
+  body { padding:9px; }
+  .principal { grid-template-columns:1fr; }
+  .columnaIzquierda { position:static; }
+  .registro { padding-top:25px; }
+}
+@media (max-width:650px) {
+  .cabeceraNavidena { padding:9px 10px 13px; }
+  .tituloNavideno { grid-template-columns:1fr; }
+  .escenaNavidena { height:145px; width:min(100%,420px); margin:auto; }
+  .deseoNavideno { font-size:13px; }
+  .barraSuperior { gap:10px; padding:12px; }
+  .barraSuperior .grupoFiltro { width:100%; }
+  .barraSuperior select,.barraSuperior input { width:100%; }
+  .registro { padding:26px 11px 12px; }
+  .datos { grid-template-columns:1fr; }
+  .recuerdoNavideno { min-height:225px; }
+}
+/* Mantener siempre visibles los botones de acción con sus colores originales */
+.botonGuardar { background:#246747 !important; }
+.botonProcede { background:#2e7d32 !important; }
+.botonNoProcede { background:#c62828 !important; }
+.botonCopiar { background:#1976d2 !important; }
+
 </style>
 </head>
 
