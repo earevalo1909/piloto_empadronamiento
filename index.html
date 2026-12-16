@@ -602,27 +602,44 @@ h1::after {
     color: #587568;
     font: 500 11px/1.4 'DM Sans', Arial, sans-serif;
 }
-/* Lazo de satén rojo fotográfico en cada tarjeta de registro */
-.registro::before { content: none; }
+/* CINTA Y LAZO INTEGRADOS EN EL BORDE SUPERIOR DE CADA TARJETA */
+.registro {
+    padding-top: 23px;
+}
+.registro::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 7px;
+    background: linear-gradient(180deg, #f7b2aa 0%, #d63b43 35%, #9d1827 75%, #6f1420 100%);
+    box-shadow: 0 2px 3px rgba(80,0,0,.16);
+    border-radius: 9px 9px 0 0;
+}
 .registro::after {
     content: "";
     position: absolute;
     top: -9px;
-    right: 8px;
+    left: 50%;
     z-index: 2;
-    width: 72px;
-    height: 72px;
-    background-image: url("https://images.rawpixel.com/image_png_social_square/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTExL2thdGV2NjQ0N19hX3JlZF9zYXRpbl9ib3dfd2VkZGluZ19ob2xpZGF5X2FuZF9naWZ0X2luX3RoZV9zdHlsZV8yMDdiYzRiZi05NTAxLTRhZjEtYjgyZS1iYzM1ODQ4MmZhOTYucG5n.png");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    filter: drop-shadow(0 2px 2px rgba(80,0,0,.22));
+    width: 58px;
+    height: 34px;
+    transform: translateX(-50%);
     pointer-events: none;
+    background:
+        radial-gradient(ellipse 7px 9px at 50% 51%, #ffe0b0 0 35%, #a51b2b 68%, #74121e 78%, transparent 82%),
+        radial-gradient(ellipse 19px 10px at 20% 48%, #ffb2a9 0 23%, #e54b52 48%, #9d1827 75%, transparent 79%),
+        radial-gradient(ellipse 19px 10px at 80% 48%, #ffb2a9 0 23%, #e54b52 48%, #9d1827 75%, transparent 79%),
+        linear-gradient(115deg, transparent 0 27%, #a91e2d 28% 43%, transparent 44% 56%, #a91e2d 57% 72%, transparent 73%);
+    filter: drop-shadow(0 2px 2px rgba(80,0,0,.25));
 }
+
 @media (max-width: 800px) {
     .recuerdoNavideno { min-height: 235px; }
     .recuerdoNavideno .bosqueNavideno { height: 205px; }
-    .registro::after { width: 62px; height: 62px; top: -7px; right: 5px; }
+    .registro { padding-top: 22px; }
+    .registro::after { width: 54px; height: 32px; top: -8px; }
 }
 
 
