@@ -333,12 +333,83 @@ textarea {
 
 }
 
+
+/* DECORACION NAVIDENA LIGERA */
+body {
+    background:
+        radial-gradient(circle at 8% 4%, rgba(190, 35, 45, .055) 0 2px, transparent 3px),
+        radial-gradient(circle at 92% 7%, rgba(24, 105, 66, .06) 0 2px, transparent 3px),
+        #f5f6f3;
+    border-top: 5px solid #1f6847;
+}
+h1 {
+    color: #245b43;
+    letter-spacing: .2px;
+}
+h1::before {
+    content: "✦ ";
+    color: #b58a3b;
+    font-size: .75em;
+}
+h1::after {
+    content: " ✦";
+    color: #b58a3b;
+    font-size: .75em;
+}
+.columnaIzquierda h2 {
+    color: #245b43;
+}
+.botonGuardar {
+    background: #246747;
+}
+.botonGuardar:hover {
+    background: #194d35;
+}
+.barraSuperior {
+    background: #edf4ef;
+    border-color: #c9ddcf;
+    box-shadow: 0 2px 8px rgba(31, 104, 71, .07);
+}
+.barraSuperior label,
+#contador {
+    color: #285b42;
+}
+#contador {
+    background: #dcebe0;
+}
+.registro {
+    box-shadow: 0 2px 7px rgba(30, 65, 45, .09);
+}
+.botonCopiar {
+    background: #315f87;
+}
+.botonCopiar:hover {
+    background: #244968;
+}
+.decoracionNavidena {
+    width: min(100%, 420px);
+    margin: -5px auto 14px;
+    text-align: center;
+    color: #a77d32;
+    font-size: 13px;
+    letter-spacing: 3px;
+    opacity: .85;
+}
+.decoracionNavidena span {
+    color: #2d704d;
+    padding: 0 5px;
+}
+@media (max-width: 800px) {
+    .decoracionNavidena { margin-top: -3px; }
+}
+
 </style>
 </head>
 
 <body>
 
 <h1>Plantilla Empadronamiento</h1>
+<div class="decoracionNavidena" aria-hidden="true">✧ <span>❄</span> ✦ <span>❄</span> ✧</div>
 
 <div class="principal">
 
