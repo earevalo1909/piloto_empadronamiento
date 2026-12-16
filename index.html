@@ -627,11 +627,17 @@ h1::after {
     font: 500 10px/1.4 'DM Sans', Arial, sans-serif;
     text-shadow: 0 1px 5px rgba(0,0,0,.7);
 }
-/* CINTA DE REGALO ENVOLVENTE: LAZO SATINADO INTEGRADO Y X DESPEJADA */
+/* DETALLE NAVIDENO FINO: CINTA DE SATEN Y LAZO DISCRETO */
 .registro {
-    padding-top: 29px;
-    border-top: 1px solid rgba(157,24,39,.18);
+    padding-top: 25px;
+    border-top: 1px solid rgba(157,24,39,.13);
     overflow: hidden;
+    background-image:
+        radial-gradient(circle at 13% 72%, rgba(255,255,255,.78) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 76% 35%, rgba(255,255,255,.62) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 48% 88%, rgba(255,255,255,.58) 0 .8px, transparent 1.7px);
+    background-size: 83px 71px, 107px 89px, 131px 103px;
+    background-position: 0 0, 23px 17px, 49px 31px;
 }
 .registro::before {
     content: "";
@@ -639,37 +645,35 @@ h1::after {
     top: 0;
     left: 0;
     right: 0;
-    height: 9px;
-    background:
-        linear-gradient(180deg, rgba(255,255,255,.48), transparent 42%),
-        linear-gradient(90deg, #8f1725 0%, #c72e3c 18%, #ed6870 48%, #c52c3a 78%, #811421 100%);
-    box-shadow: 0 2px 4px rgba(91,13,25,.22);
+    height: 6px;
+    background: linear-gradient(180deg, #f8c2bb 0%, #d64a54 38%, #a51f30 100%);
+    box-shadow: 0 1px 3px rgba(91,13,25,.16);
     border-radius: 9px 9px 0 0;
 }
+/* Lazo pequeño de satén: colocado a la izquierda para dejar libre la X */
 .registro::after {
     content: "";
     position: absolute;
-    top: 3px;
-    left: 27%;
+    top: 1px;
+    left: 20px;
     z-index: 2;
-    width: 62px;
-    height: 31px;
-    transform: translateX(-50%);
+    width: 43px;
+    height: 25px;
     pointer-events: none;
     background:
-        radial-gradient(ellipse 5px 7px at 50% 47%, #ffe8c5 0 38%, #9c1a2a 72%, transparent 78%),
-        radial-gradient(ellipse 17px 10px at 22% 34%, #ffb8b2 0 18%, #ed6870 43%, #a51c2b 76%, transparent 80%),
-        radial-gradient(ellipse 17px 10px at 78% 34%, #ffb8b2 0 18%, #ed6870 43%, #a51c2b 76%, transparent 80%),
-        linear-gradient(145deg, transparent 0 34%, #9e1a29 35% 45%, #e24c58 46% 51%, transparent 52%),
-        linear-gradient(35deg, transparent 0 48%, #8f1725 49% 59%, #e24c58 60% 65%, transparent 66%);
-    filter: drop-shadow(0 2px 2px rgba(80,0,0,.25));
+        radial-gradient(ellipse at 50% 51%, #ffe5c5 0 10%, #9b1d2b 13% 22%, transparent 25%),
+        radial-gradient(ellipse 13px 8px at 23% 38%, #ffd0c8 0 15%, #e86a70 48%, #a51e2c 78%, transparent 82%),
+        radial-gradient(ellipse 13px 8px at 77% 38%, #ffd0c8 0 15%, #e86a70 48%, #a51e2c 78%, transparent 82%),
+        linear-gradient(155deg, transparent 0 39%, #a51e2c 41% 52%, #e86a70 55% 59%, transparent 62%),
+        linear-gradient(25deg, transparent 0 39%, #a51e2c 41% 52%, #e86a70 55% 59%, transparent 62%);
+    filter: drop-shadow(0 1px 2px rgba(83,14,25,.22));
 }
 
 @media (max-width: 800px) {
     .recuerdoNavideno { min-height: 225px; margin-top: 18px; }
     .recuerdoNavideno .textoRecuerdo { padding-bottom: 12px; }
-    .registro { padding-top: 28px; }
-    .registro::after { width: 56px; height: 29px; top: 3px; left: 26%; }
+    .registro { padding-top: 25px; }
+    .registro::after { left: 17px; width: 40px; height: 24px; }
 }
 
 
