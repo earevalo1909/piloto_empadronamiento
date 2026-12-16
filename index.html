@@ -334,6 +334,77 @@ textarea {
 }
 
 
+/* DECORACION NAVIDENA MAS VISIBLE: SOLO PRESENTACION */
+.cabeceraNavidena {
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto 18px;
+    padding: 10px 18px 17px;
+    max-width: 1500px;
+    border: 1px solid #d9c99e;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #174d37 0%, #236747 52%, #123f30 100%);
+    box-shadow: 0 4px 14px rgba(20, 65, 43, .18);
+}
+.guirnalda {
+    text-align: center;
+    color: #f3e4b7;
+    font-size: 17px;
+    letter-spacing: 13px;
+    line-height: 1.4;
+    text-shadow: 0 1px 5px rgba(255,255,255,.22);
+}
+.guirnalda span { color: #e4bd62; }
+.tituloNavideno {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 3vw, 28px);
+    text-align: center;
+    color: white;
+}
+.tituloNavideno h1 {
+    margin: 5px 0 2px;
+    color: #fff9e9;
+    font-size: clamp(20px, 3vw, 29px);
+    letter-spacing: .3px;
+    text-shadow: 0 2px 3px rgba(0,0,0,.25);
+}
+.tituloNavideno h1::before,
+.tituloNavideno h1::after { content: none; }
+.tituloNavideno p {
+    margin: 3px 0 7px;
+    color: #f4dfaa;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+.arbolNavideno {
+    font-size: clamp(30px, 5vw, 48px);
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,.25));
+}
+.lucesNavidenas {
+    display: flex;
+    justify-content: center;
+    gap: clamp(13px, 3vw, 35px);
+    padding: 5px 0 0;
+}
+.lucesNavidenas i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f3d36e;
+    box-shadow: 0 0 9px 2px rgba(243,211,110,.55);
+}
+.lucesNavidenas i:nth-child(3n+2) { background: #e98989; box-shadow: 0 0 9px 2px rgba(233,137,137,.45); }
+.lucesNavidenas i:nth-child(3n) { background: #b8dfbd; box-shadow: 0 0 9px 2px rgba(184,223,189,.45); }
+@media (max-width: 480px) {
+    .cabeceraNavidena { padding: 8px 8px 13px; }
+    .guirnalda { letter-spacing: 7px; font-size: 14px; }
+    .arbolNavideno { font-size: 29px; }
+    .tituloNavideno { gap: 6px; }
+    .tituloNavideno p { font-size: 11px; letter-spacing: 1px; }
+}
+
 /* DECORACION NAVIDENA LIGERA */
 body {
     background:
@@ -408,8 +479,18 @@ h1::after {
 
 <body>
 
-<h1>Plantilla Empadronamiento</h1>
-<div class="decoracionNavidena" aria-hidden="true">✧ <span>❄</span> ✦ <span>❄</span> ✧</div>
+<header class="cabeceraNavidena">
+    <div class="guirnalda" aria-hidden="true"><span>✦</span> ❄ <span>●</span> ✧ <span>●</span> ❄ <span>✦</span></div>
+    <div class="tituloNavideno">
+        <span class="arbolNavideno" aria-hidden="true">🎄</span>
+        <div>
+            <h1>Plantilla Empadronamiento</h1>
+            <p>✨ Temporada navideña ✨</p>
+        </div>
+        <span class="arbolNavideno" aria-hidden="true">🎄</span>
+    </div>
+    <div class="lucesNavidenas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
 
 <div class="principal">
 
