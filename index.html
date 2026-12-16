@@ -2342,7 +2342,7 @@ async function copiarRegistro(id, mensaje) {
     if (!copiado) {
         try { copiado = copiarTextoLocal(texto); } catch (error) { copiado = false; }
     }
-    mensaje.textContent = copiado ? "âœ“ Registro copiado." : "No se pudo copiar automÃ¡ticamente. Copie el texto de la ventana.";
+    mensaje.textContent = copiado ? "Registro copiado." : "No se pudo copiar automaticamente. Copie el texto de la ventana.";
     if (!copiado) window.prompt("Copie el registro:", texto);
 }
 
