@@ -1337,6 +1337,46 @@ input:focus,select:focus,textarea:focus {
 .botonCopiar { background:#1976d2 !important; }
 .botonCopiar:hover { background:#125ca5 !important; }
 
+
+/* FONDO CREMA NAVIDENO CON SILUETA DE ARBOL EN MARCA DE AGUA */
+body {
+  background-color:#f7f2e8;
+  background-image:
+    radial-gradient(2px 2px at 24px 31px,rgba(193,164,112,.14) 98%,transparent),
+    radial-gradient(1px 1px at 112px 86px,rgba(255,255,255,.88) 98%,transparent),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 620'%3E%3Cg opacity='.20'%3E%3Cpath fill='%237f9b7e' d='M210 35 298 151 264 151 337 246 296 246 374 348 244 348 244 493 176 493 176 348 46 348 124 246 83 246 156 151 122 151Z'/%3E%3Cpath fill='%237f9b7e' d='M176 493h68v42h-68z'/%3E%3C/g%3E%3Cg fill='%23c5a467' opacity='.42'%3E%3Cpath d='m210 12 7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2z'/%3E%3Ccircle cx='173' cy='190' r='8'/%3E%3Ccircle cx='260' cy='270' r='7'/%3E%3Ccircle cx='147' cy='310' r='6'/%3E%3Ccircle cx='275' cy='385' r='8'/%3E%3Ccircle cx='191' cy='425' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat,repeat,no-repeat;
+  background-position:0 0,0 0,right 4vw center;
+  background-size:190px 170px,240px 210px, min(43vw,480px) auto;
+  background-attachment:fixed,fixed,fixed;
+}
+/* Transparencia sutil: deja respirar la marca de agua sin afectar la lectura */
+.columnaIzquierda {
+  background:rgba(255,254,250,.94);
+  backdrop-filter:blur(1.5px);
+}
+.barraSuperior {
+  background:rgba(253,252,247,.92);
+  backdrop-filter:blur(1.5px);
+}
+.registro {
+  background-color:rgba(255,254,250,.90);
+  backdrop-filter:blur(1px);
+}
+.registro.procede { background-color:rgba(243,248,241,.92); }
+.registro.no-procede { background-color:rgba(255,245,243,.93); }
+.sinRegistros { background:rgba(255,253,247,.92); }
+@media (max-width:800px) {
+  body {
+    background-position:0 0,0 0,right -42px bottom 20px;
+    background-size:190px 170px,240px 210px,270px auto;
+    background-attachment:scroll,scroll,scroll;
+  }
+  .columnaIzquierda,.barraSuperior,.registro {
+    backdrop-filter:none;
+  }
+}
+
 </style>
 </head>
 
