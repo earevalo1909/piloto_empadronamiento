@@ -566,29 +566,16 @@ h1::after {
 }
 .recuerdoNavideno .bosqueNavideno {
     position: relative;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-around;
-    gap: 3px;
-    min-height: 125px;
-    padding: 28px 8px 0;
-    background:
-        radial-gradient(circle at 12% 25%, #fff 0 2px, transparent 3px),
-        radial-gradient(circle at 76% 20%, #fff 0 2px, transparent 3px),
-        radial-gradient(circle at 42% 38%, #fff 0 2px, transparent 3px);
+    height: 190px;
+    overflow: hidden;
+    background: #e8f0f2;
 }
-.recuerdoNavideno .arbolNavideno {
-    line-height: 1;
-    font-size: clamp(34px, 10vw, 58px);
-    filter: drop-shadow(0 3px 2px rgba(24,53,44,.13));
-}
-.recuerdoNavideno .arbolNavideno.central {
-    font-size: clamp(55px, 15vw, 78px);
-}
-.recuerdoNavideno .bastonNavideno {
-    align-self: center;
-    font-size: clamp(28px, 8vw, 42px);
-    transform: rotate(-12deg);
+.recuerdoNavideno .bosqueNavideno img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 58%;
 }
 .recuerdoNavideno .textoRecuerdo {
     position: relative;
@@ -615,31 +602,27 @@ h1::after {
     color: #587568;
     font: 500 11px/1.4 'DM Sans', Arial, sans-serif;
 }
-/* Liston rojo decorativo en cada tarjeta de registro */
-.registro::before {
+/* Lazo de satén rojo fotográfico en cada tarjeta de registro */
+.registro::before { content: none; }
+.registro::after {
     content: "";
     position: absolute;
-    top: 0;
-    right: 31px;
-    width: 48px;
-    height: 17px;
-    background: linear-gradient(180deg, #f36a69, #b51f2b 55%, #8e1723);
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
-    opacity: .96;
-}
-.registro::after {
-    content: "🎀";
-    position: absolute;
-    top: -5px;
-    right: 39px;
-    z-index: 1;
-    font-size: 21px;
-    line-height: 1;
-    filter: drop-shadow(0 1px 1px rgba(80,0,0,.2));
+    top: -9px;
+    right: 8px;
+    z-index: 2;
+    width: 72px;
+    height: 72px;
+    background-image: url("https://images.rawpixel.com/image_png_social_square/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTExL2thdGV2NjQ0N19hX3JlZF9zYXRpbl9ib3dfd2VkZGluZ19ob2xpZGF5X2FuZF9naWZ0X2luX3RoZV9zdHlsZV8yMDdiYzRiZi05NTAxLTRhZjEtYjgyZS1iYzM1ODQ4MmZhOTYucG5n.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: drop-shadow(0 2px 2px rgba(80,0,0,.22));
+    pointer-events: none;
 }
 @media (max-width: 800px) {
-    .recuerdoNavideno { min-height: 205px; }
-    .recuerdoNavideno .bosqueNavideno { min-height: 135px; }
+    .recuerdoNavideno { min-height: 235px; }
+    .recuerdoNavideno .bosqueNavideno { height: 205px; }
+    .registro::after { width: 62px; height: 62px; top: -7px; right: 5px; }
 }
 
 
@@ -751,11 +734,8 @@ h1::after {
 
         <section class="recuerdoNavideno" aria-label="Decoración navideña">
             <div class="bosqueNavideno" aria-hidden="true">
-                <span class="bastonNavideno">🍭</span>
-                <span class="arbolNavideno">🎄</span>
-                <span class="arbolNavideno central">🎄</span>
-                <span class="arbolNavideno">🎄</span>
-                <span class="bastonNavideno">🍭</span>
+                <img src="https://img.pikbest.com/backgrounds/20241204/festive-christmas-tree-adorned-with-glowing-lights-encircled-by-wrapped-gifts_11170335.jpg%21w700wp"
+                     alt="">
             </div>
             <div class="textoRecuerdo">
                 <div class="adornoRecuerdo" aria-hidden="true">✦ ❄ ✦ ❄ ✦</div>
